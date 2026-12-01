@@ -1,0 +1,32 @@
+# Dépendances et builds
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Données : la base SQLite contient les vraies factures, elle ne doit jamais être publiée
+backend/data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Journaux
+*.log
+npm-debug.log*
+
+# Éditeurs et système
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json

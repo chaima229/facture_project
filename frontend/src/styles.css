@@ -1,0 +1,413 @@
+:root {
+  --fond: #f5f6f8;
+  --carte: #ffffff;
+  --texte: #1c2330;
+  --discret: #667085;
+  --bordure: #dfe3ea;
+  --primaire: #2457d6;
+  --declaree: #17803d;
+  --declaree-fond: #e6f4ea;
+  --non-declaree: #b45309;
+  --non-declaree-fond: #fdf1dc;
+  --danger: #b42318;
+  --rayon: 10px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  gap: 20px;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  margin-right: auto;
+}
+
+.annee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.annee button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--carte);
+  font-size: 1.1rem;
+}
+
+.annee strong {
+  min-width: 3.5ch;
+  text-align: center;
+}
+
+/* ---------- Boutons ---------- */
+.primaire,
+.secondaire {
+  border-radius: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--primaire);
+}
+
+.primaire {
+  background: var(--primaire);
+  color: #fff;
+}
+
+.primaire:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.secondaire {
+  background: var(--carte);
+  color: var(--primaire);
+}
+
+.lien {
+  border: 0;
+  background: none;
+  color: var(--primaire);
+  padding: 4px 6px;
+}
+
+.lien.danger {
+  color: var(--danger);
+}
+
+.lien:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primaire);
+  outline-offset: 2px;
+}
+
+/* ---------- Résumé par trimestre ---------- */
+.resume {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.carte-trimestre {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 14px;
+}
+
+.carte-trimestre.actif {
+  border-color: var(--primaire);
+  box-shadow: 0 0 0 2px var(--primaire) inset;
+}
+
+.carte-trimestre.a-declarer:not(.actif) {
+  border-color: #efc27a;
+}
+
+.carte-titre {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.carte-titre small {
+  font-weight: 400;
+  color: var(--discret);
+  margin-left: 6px;
+}
+
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.ligne.declaree {
+  background: var(--declaree-fond);
+  color: var(--declaree);
+}
+
+.ligne.non-declaree {
+  background: var(--non-declaree-fond);
+  color: var(--non-declaree);
+}
+
+/* ---------- Formulaire ---------- */
+.form {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.form h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+label,
+.ttc {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--discret);
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  color: var(--texte);
+}
+
+.ttc strong {
+  font-size: 1.15rem;
+  color: var(--texte);
+  padding: 6px 0;
+}
+
+fieldset.statut {
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  padding: 10px 12px;
+}
+
+fieldset.statut legend {
+  font-size: 0.85rem;
+  color: var(--discret);
+  padding: 0 4px;
+}
+
+label.radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texte);
+  font-size: 0.95rem;
+}
+
+.boutons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.erreur {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fde8e6;
+  color: var(--danger);
+}
+
+/* ---------- Liste ---------- */
+.liste {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.filtres {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filtres h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  display: grid;
+  gap: 2px;
+}
+
+.filtres h2 small {
+  font-weight: 400;
+  color: var(--discret);
+  font-size: 0.85rem;
+}
+
+.filtres-controles {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.segment {
+  display: flex;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segment button {
+  border: 0;
+  background: var(--carte);
+  padding: 8px 12px;
+}
+
+.segment button + button {
+  border-left: 1px solid var(--bordure);
+}
+
+.segment button[aria-pressed='true'] {
+  background: var(--primaire);
+  color: #fff;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--discret);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+td.actions {
+  text-align: right;
+}
+
+.badge {
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.badge.declaree {
+  background: var(--declaree-fond);
+  color: var(--declaree);
+}
+
+.badge.non-declaree {
+  background: var(--non-declaree-fond);
+  color: var(--non-declaree);
+}
+
+.vide {
+  text-align: center;
+  color: var(--discret);
+  padding: 24px 0;
+  margin: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #11151c;
+    --carte: #1a202b;
+    --texte: #e8ebf2;
+    --discret: #9aa4b5;
+    --bordure: #2c3544;
+    --primaire: #6c93ff;
+    --declaree: #6fd391;
+    --declaree-fond: #16301f;
+    --non-declaree: #f2b45a;
+    --non-declaree-fond: #3a2a10;
+    --danger: #ff8f84;
+  }
+
+  input,
+  select,
+  textarea {
+    background: #11151c;
+  }
+
+  .erreur {
+    background: #3d1a17;
+  }
+
+  .primaire {
+    color: #11151c;
+  }
+
+  .segment button[aria-pressed='true'] {
+    color: #11151c;
+  }
+}
