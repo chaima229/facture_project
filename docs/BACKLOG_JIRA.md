@@ -2,7 +2,7 @@
 
 Application de suivi des factures (NestJS + React/Vite). Backlog organisé par phase du cycle de vie du logiciel ; à chaque phase, l'IA assiste et une personne valide.
 
-**Avancement : 21 tâches terminées sur 39.**
+**Avancement : 22 tâches terminées sur 39.**
 
 Le fichier [`jira-backlog.csv`](jira-backlog.csv) contient les mêmes éléments, importables dans Jira (*Paramètres du système → Importer des données externes → Fichier CSV*, projet de type « géré par l'entreprise » ou « géré par l'équipe »). Colonnes à mapper : *Issue Id* → ID de ticket, *Parent* → Parent (ou Epic Link), *Epic Name* → Nom de l'epic, les deux colonnes *Labels* → Étiquettes.
 
@@ -82,7 +82,7 @@ Le fichier [`jira-backlog.csv`](jira-backlog.csv) contient les mêmes éléments
 
 | | Ticket | Priorité | Détail |
 | --- | --- | --- | --- |
-| ⬜ | **6.1** Pousser le projet sur GitHub | High | Dépôt https://github.com/chaima229/facture_project : initialiser Git, vérifier que la base SQLite n'est pas suivie, premier commit, push sur main. |
+| ✅ | **6.1** Pousser le projet sur GitHub | High | Dépôt https://github.com/chaima229/facture_project : initialiser Git, vérifier que la base SQLite n'est pas suivie, premier commit, push sur main. |
 | ⬜ | **6.2** Intégration continue GitHub Actions | High | À chaque push et pull request : npm ci, lint, tests unitaires, tests e2e, build du frontend. |
 | ⬜ | **6.3** Servir le frontend compilé depuis NestJS | Medium | Un seul processus à lancer en production : NestJS sert frontend/dist et /api. |
 | ⬜ | **6.4** Conteneuriser avec Docker | Low | Dockerfile multi-étapes, volume pour le fichier SQLite, documentation du lancement. |
