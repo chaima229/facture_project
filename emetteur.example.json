@@ -1,0 +1,13 @@
+{
+  "nomAffiche": "Prénom Nom",
+  "nomSociete": "NOM PRÉNOM",
+  "statutJuridique": "Auto-Entrepreneur",
+  "ice": "000000000000000",
+  "adresse": "Adresse complète, ville",
+  "taxeProfessionnelle": "00000000",
+  "telephone": "0600000000",
+  "cnie": "AB123456",
+  "identifiantFiscal": "00000000",
+  "rib": "000 000 0000000000000000 00",
+  "email": "prenom.nom@exemple.com"
+}

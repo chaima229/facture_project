@@ -4,8 +4,9 @@ dist/
 dist-ssr/
 *.tsbuildinfo
 
-# Données : la base SQLite contient les vraies factures, elle ne doit jamais être publiée
-backend/data/
+# Données personnelles : base SQLite (vraies factures), emetteur.json (ICE, RIB, CNIE) et
+# signature.png ne doivent jamais être publiés. Le modèle à copier est emetteur.example.json.
+/data/
 *.sqlite
 *.sqlite-journal
 *.sqlite-wal
@@ -16,6 +17,9 @@ backend/data/
 .env
 .env.*
 !.env.example
+
+# Python (scripts/)
+__pycache__/
 
 # Journaux
 *.log
