@@ -1,0 +1,273 @@
+{
+  "1.5": {
+    "jira": "FP-12",
+    "type": "decision",
+    "regles": ["RM-05", "RM-06", "RM-07", "RM-12", "RM-14", "RM-15"],
+    "conception": [],
+    "fichiers": ["docs/sdlc/03-regles-metier.md"],
+    "criteres": [
+      "Un questionnaire court et sans jargon couvre les questions Q1 à Q6 et les mentions obligatoires sur une facture d'auto-entrepreneur.",
+      "Les réponses obtenues sont reportées dans les règles métier, avec leur date et leur source.",
+      "Chaque règle modifiée par une réponse a son ticket de développement."
+    ],
+    "verifications": ["Liste des règles modifiées, avant et après."],
+    "hors_perimetre": ["Aucune modification de code.", "Ne pas affirmer de règle fiscale sans source officielle ou réponse du comptable."],
+    "questions": []
+  },
+  "4.7": {
+    "jira": "FP-35",
+    "type": "developpement",
+    "regles": ["RM-02", "RM-16", "RM-17", "RM-18"],
+    "conception": ["CO-02", "CO-04", "CO-06", "CO-07", "CO-08", "CO-09"],
+    "fichiers": ["src/factures/emetteur.service.ts", "src/factures/factures.module.ts", "client/src/App.tsx", "client/src/components/", "client/src/api.ts", "test/factures.e2e-spec.ts"],
+    "criteres": [
+      "Un écran « Mes informations » affiche et enregistre tous les champs de emetteur.json ; nomAffiche, nomSociete et ice restent obligatoires.",
+      "Une nouvelle signature PNG peut être envoyée ; type et taille (1 Mo au plus) sont vérifiés côté serveur.",
+      "Le PDF généré ensuite reflète les changements, sans redémarrage.",
+      "Les fichiers restent dans DATA_DIR ; le nom du fichier envoyé n'influence jamais le chemin d'écriture."
+    ],
+    "verifications": ["Tests e2e avec DATA_DIR temporaire, dont refus d'un fichier non PNG ou trop gros.", "Capture de l'écran et du PDF obtenu."],
+    "hors_perimetre": ["Authentification (FP-48).", "Figer les anciennes factures (FP-51)."],
+    "questions": ["Les anciennes factures doivent-elles garder les anciennes informations ? Si oui, traiter FP-51 d'abord."]
+  },
+  "5.4": {
+    "jira": "FP-39",
+    "type": "developpement",
+    "regles": ["RM-01", "RM-06", "RM-08", "RM-09"],
+    "conception": ["CO-05", "CO-09"],
+    "fichiers": ["src/factures/facture-pdf.ts", "src/factures/lettres.ts", "test/"],
+    "criteres": [
+      "Cas testés : 1 ligne, 12 lignes, 12 désignations de 200 caractères, adresse client de 500 caractères, montants à centimes, montant maximal, caractères accentués.",
+      "Chaque cas tient proprement sur une page A4, sans chevauchement avec la signature ni le pied de page ; sinon la saisie est refusée avec un message clair.",
+      "Risque déjà identifié par lecture du code, non encore reproduit : un tableau très haut n'a aucune protection."
+    ],
+    "verifications": ["Une image de chaque cas.", "Un test automatique du nombre de pages."],
+    "hors_perimetre": ["Changer le modèle visuel.", "Caractères non latins (FP-52)."],
+    "questions": ["En cas de débordement : réduire la police, passer sur une 2e page, ou limiter la saisie ?"]
+  },
+  "5.5": {
+    "jira": "FP-40",
+    "type": "developpement",
+    "regles": ["RM-03", "RM-10", "RM-12", "RM-13", "RM-17"],
+    "conception": ["CO-06", "CO-09"],
+    "fichiers": ["package.json", "e2e-ui/ (nouveau)", "playwright.config.ts (nouveau)"],
+    "criteres": [
+      "Le scénario couvre : création avec numéro automatique, lien PDF, changement de statut, carte du trimestre, pré-remplissage du client, filtres, modification, suppression, affichage à 390 px.",
+      "Une seule commande (npm run test:ui) construit l'application, la démarre sur une base et un DATA_DIR temporaires, puis l'arrête.",
+      "Aucune erreur dans la console du navigateur."
+    ],
+    "verifications": ["Sortie de la commande, exécutée deux fois de suite avec succès."],
+    "hors_perimetre": ["Tests de composants isolés (FP-41)."],
+    "questions": []
+  },
+  "5.6": {
+    "jira": "FP-41",
+    "type": "developpement",
+    "regles": ["RM-04", "RM-08", "RM-10", "RM-19"],
+    "conception": ["CO-02", "CO-06", "CO-09"],
+    "fichiers": ["client/src/components/", "client/src/", "vitest.config.ts", "package.json"],
+    "criteres": [
+      "FactureForm : total en direct, ajout et retrait de lignes (1 à 12), pré-remplissage du client connu, affichage d'une erreur 409.",
+      "FactureTable : bascule du statut et lien PDF.",
+      "ResumeTrimestres : compteurs et sélection.",
+      "Les tests s'exécutent avec npm test sans casser les tests serveur."
+    ],
+    "verifications": ["Sortie de npm test.", "Un test volontairement cassé échoue bien."],
+    "hors_perimetre": ["Refonte des composants."],
+    "questions": []
+  },
+  "5.7": {
+    "jira": "FP-42",
+    "type": "developpement",
+    "regles": ["RM-17"],
+    "conception": ["CO-09", "CO-10"],
+    "fichiers": [".github/pull_request_template.md (nouveau)", "docs/sdlc/README.md"],
+    "criteres": [
+      "Un modèle de pull request demande : ticket Jira, prompt validé, règles RM concernées, preuves de tests, vérification qu'aucune donnée personnelle n'est ajoutée.",
+      "La revue IA du diff, puis la revue humaine, sont décrites en quelques étapes."
+    ],
+    "verifications": ["Le modèle appliqué à une première pull request."],
+    "hors_perimetre": ["Fusion automatique."],
+    "questions": ["Voulez-vous protéger la branche main (pull request obligatoire) ?"]
+  },
+  "6.2": {
+    "jira": "FP-44",
+    "type": "livraison",
+    "regles": ["RM-17"],
+    "conception": ["CO-09", "CO-10"],
+    "fichiers": ["l'ensemble du dépôt", ".gitignore"],
+    "criteres": [
+      "Aucun fichier de data/ ni aucun secret n'est suivi.",
+      "typecheck, lint, tests unitaires, tests e2e et build passent avant le commit.",
+      "La branche distante pointe sur le nouveau commit."
+    ],
+    "verifications": ["Liste des fichiers commités.", "Comparaison du commit local et distant."],
+    "hors_perimetre": ["Réécrire l'historique.", "Push forcé."],
+    "questions": ["Pousser directement sur main, ou passer par une branche et une pull request ?"]
+  },
+  "6.3": {
+    "jira": "FP-45",
+    "type": "developpement",
+    "regles": ["RM-17"],
+    "conception": ["CO-09", "CO-10"],
+    "fichiers": [".github/workflows/ci.yml (nouveau)"],
+    "criteres": [
+      "À chaque push et pull request : npm ci, typecheck, lint, tests unitaires, tests e2e, build, sur Node 22.",
+      "Le flux n'utilise aucun secret et ne dépend d'aucun fichier de data/."
+    ],
+    "verifications": ["Une exécution verte sur GitHub.", "Une exécution rouge provoquée par un test cassé sur une branche d'essai."],
+    "hors_perimetre": ["Déploiement automatique."],
+    "questions": []
+  },
+  "6.4": {
+    "jira": "FP-46",
+    "type": "developpement",
+    "regles": ["RM-16", "RM-17"],
+    "conception": ["CO-07", "CO-10"],
+    "fichiers": ["scripts/sauvegarde.py (nouveau)", "README.md"],
+    "criteres": [
+      "La base est copiée de façon cohérente même si l'application tourne (API de sauvegarde SQLite), avec emetteur.json et signature.png.",
+      "Les copies sont datées, hors du dépôt, avec rotation.",
+      "La restauration est documentée et testée."
+    ],
+    "verifications": ["Sauvegarde puis restauration dans un dossier temporaire, contenu comparé."],
+    "hors_perimetre": ["Envoi vers un service en ligne sans accord explicite."],
+    "questions": ["Où conserver les copies (disque externe, autre) ?", "Faut-il les chiffrer ? Elles contiennent le RIB et la signature."]
+  },
+  "6.5": {
+    "jira": "FP-47",
+    "type": "developpement",
+    "regles": ["RM-17", "RM-18"],
+    "conception": ["CO-01", "CO-07", "CO-08"],
+    "fichiers": ["Dockerfile (nouveau)", ".dockerignore (nouveau)", "README.md"],
+    "criteres": [
+      "Image multi-étapes ; data/ monté en volume et jamais copié dans l'image.",
+      "Le port n'est publié que sur 127.0.0.1 de la machine hôte."
+    ],
+    "verifications": ["Construction, démarrage, création d'une facture, redémarrage : la facture est toujours là."],
+    "hors_perimetre": ["Hébergement public (demande FP-48)."],
+    "questions": ["Avez-vous réellement besoin de Docker ?"]
+  },
+  "6.6": {
+    "jira": "FP-48",
+    "type": "developpement",
+    "regles": ["RM-17", "RM-18"],
+    "conception": ["CO-04", "CO-06", "CO-08", "CO-09"],
+    "fichiers": ["src/", "client/src/", "src/database/migrations/", "test/"],
+    "criteres": [
+      "Toutes les routes /api, PDF compris, répondent 401 sans session.",
+      "Mot de passe stocké haché ; cookie de session HttpOnly et SameSite ; essais limités.",
+      "Vérifier d'abord le paquet officiel @nestjs/authentication (voir AGENTS.md).",
+      "Aucun mot de passe dans le code, le dépôt ou les journaux."
+    ],
+    "verifications": ["Tests e2e : accès refusé, connexion, déconnexion, limitation des essais."],
+    "hors_perimetre": ["Plusieurs utilisateurs et rôles."],
+    "questions": ["Un seul mot de passe suffit-il, ou voulez-vous une double authentification ?", "Où comptez-vous héberger l'application ?"]
+  },
+  "7.1": {
+    "jira": "FP-50",
+    "type": "developpement",
+    "regles": ["RM-08", "RM-10", "RM-11", "RM-12", "RM-13"],
+    "conception": ["CO-04", "CO-06", "CO-09"],
+    "fichiers": ["src/factures/", "client/src/App.tsx", "client/src/api.ts", "test/factures.e2e-spec.ts"],
+    "criteres": [
+      "Export du trimestre choisi, avec le filtre de statut : numéro, date, client, ICE, montant, statut, date de déclaration.",
+      "Le fichier s'ouvre dans Excel en français avec accents et montants corrects (UTF-8 avec BOM, séparateur point-virgule).",
+      "Les valeurs commençant par =, +, - ou @ sont neutralisées pour empêcher leur exécution comme formules."
+    ],
+    "verifications": ["Tests e2e sur le contenu du fichier.", "Ouverture vérifiée dans un tableur."],
+    "hors_perimetre": ["Télédéclaration."],
+    "questions": ["CSV suffit-il, ou faut-il un vrai fichier .xlsx ?", "Votre comptable attend-il des colonnes précises ?"]
+  },
+  "7.2": {
+    "jira": "FP-51",
+    "type": "developpement",
+    "regles": ["RM-01", "RM-14", "RM-16", "RM-17"],
+    "conception": ["CO-03", "CO-05", "CO-07", "CO-09"],
+    "fichiers": ["src/factures/factures.service.ts", "src/factures/factures.controller.ts", "src/database/migrations/", "test/"],
+    "criteres": [
+      "Le PDF émis est conservé dans DATA_DIR et resservi à l'identique.",
+      "Modifier l'émetteur ne change pas les factures déjà émises.",
+      "Le comportement après modification d'une facture suit la décision prise ci-dessous."
+    ],
+    "verifications": ["Test : deux téléchargements identiques malgré un changement de emetteur.json."],
+    "hors_perimetre": ["Signature électronique."],
+    "questions": ["À quel moment figer : à la création ou à la déclaration ?", "Une facture figée peut-elle encore être modifiée (voir Q1) ?"]
+  },
+  "7.3": {
+    "jira": "FP-52",
+    "type": "developpement",
+    "regles": ["RM-01", "RM-06"],
+    "conception": ["CO-05", "CO-09"],
+    "fichiers": ["src/factures/facture-pdf.ts", "assets/fonts/ (nouveau)"],
+    "criteres": [
+      "Les noms et adresses en arabe sont lisibles, avec lettres liées et sens de droite à gauche.",
+      "La police embarquée a une licence qui l'autorise.",
+      "Le rendu des factures en français ne change pas sensiblement."
+    ],
+    "verifications": ["Images avant et après sur des exemples français et arabes."],
+    "hors_perimetre": ["Traduire l'application."],
+    "questions": ["Avez-vous réellement des clients dont le nom doit être en arabe ?"]
+  },
+  "7.4": {
+    "jira": "FP-53",
+    "type": "developpement",
+    "regles": ["RM-01", "RM-17", "RM-18"],
+    "conception": ["CO-04", "CO-06", "CO-08"],
+    "fichiers": ["src/factures/", "client/src/", "src/database/migrations/"],
+    "criteres": [
+      "Envoi du PDF au client après affichage du destinataire et du message, avec confirmation.",
+      "Identifiants SMTP fournis par variables d'environnement, jamais dans le dépôt.",
+      "Vérifier d'abord le paquet officiel @nestjs/mail (voir AGENTS.md).",
+      "Échec d'envoi signalé clairement."
+    ],
+    "verifications": ["Tests avec un transport factice : aucun e-mail réel envoyé pendant les tests."],
+    "hors_perimetre": ["Relances automatiques."],
+    "questions": ["Quel service d'envoi ?", "Quel texte pour le message ?"]
+  },
+  "7.5": {
+    "jira": "FP-54",
+    "type": "developpement",
+    "regles": ["RM-01", "RM-03", "RM-04", "RM-07", "RM-13"],
+    "conception": ["CO-03", "CO-04", "CO-05", "CO-06"],
+    "fichiers": ["src/factures/", "src/database/migrations/", "client/src/"],
+    "criteres": [
+      "Devis et avoirs ont leur propre numérotation et leur propre titre sur le PDF.",
+      "Les factures existantes et leurs numéros ne changent pas.",
+      "Les devis ne comptent pas dans les trimestres."
+    ],
+    "verifications": ["Test de la migration sur une base contenant des factures."],
+    "hors_perimetre": ["Transformer un devis en facture, sauf demande."],
+    "questions": ["Un avoir doit-il être rattaché à une facture ? Compte-t-il dans le trimestre ?"]
+  },
+  "7.6": {
+    "jira": "FP-55",
+    "type": "developpement",
+    "regles": ["RM-06", "RM-17"],
+    "conception": ["CO-06", "CO-08"],
+    "fichiers": ["src/", "client/src/"],
+    "criteres": [
+      "Les champs proposés restent modifiables et rien n'est enregistré sans validation.",
+      "Aucun document n'est envoyé à un service externe sans consentement explicite affiché.",
+      "Une extraction ratée laisse la saisie manuelle intacte."
+    ],
+    "verifications": ["Mesure sur un petit jeu d'exemples fictifs : champs corrects, champs faux."],
+    "hors_perimetre": ["Enregistrement automatique."],
+    "questions": ["Quels documents voulez-vous importer, et pour quoi faire ?", "Acceptez-vous un service d'IA externe, avec quel budget ?"]
+  },
+  "7.7": {
+    "jira": "FP-56",
+    "type": "developpement",
+    "regles": ["RM-17"],
+    "conception": ["CO-09", "CO-10"],
+    "fichiers": [".github/dependabot.yml (nouveau)"],
+    "criteres": [
+      "Propositions de mise à jour hebdomadaires, groupées.",
+      "better-sqlite3 reste dans la version acceptée par TypeORM (aujourd'hui ^12).",
+      "Rien n'est fusionné sans CI verte (FP-45) et relecture."
+    ],
+    "verifications": ["Première proposition reçue et traitée."],
+    "hors_perimetre": ["Fusion automatique."],
+    "questions": []
+  }
+}
